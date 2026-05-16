@@ -1,0 +1,7 @@
+{
+  "watch": ["dist/admin-tahuisi/server"],
+  "ignore": ["**/*.map"],
+  "ext": "mjs,js",
+  "delay": "500",
+  "exec": "node dist/admin-tahuisi/server/server.mjs"
+}

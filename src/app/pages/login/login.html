@@ -1,0 +1,52 @@
+<div id="login-container">
+    <div id="box">
+        <div>
+            <div id="registerForm">
+
+                <div id="logo-container">
+                    <img src="logo.webp" id="logo" alt="">
+                    <h1>Admin Panel</h1>
+
+                    @if (isError){
+                    <mat-error>Wrong email or password.</mat-error>
+                    }
+                </div>
+
+
+                <mat-form-field style="width: 100%;" appearance="outline">
+                    <mat-label>Email</mat-label>
+                    @if (layout.mode() == 'desktop') {
+                    <mat-icon class="hover-question" [matTooltip]="requirement_login.email" matPrefix>
+                        question_mark
+                    </mat-icon>
+                    }
+                    <input placeholder="Who are you?" matInput [formControl]="email" (keyup)="errEmailMsg()" required>
+                    @if (email.invalid) {
+                    <mat-error>{{errEmailMsg()}}</mat-error>
+                    }
+                </mat-form-field>
+
+                <br><br>
+
+                <mat-form-field style="width: 100%;" appearance="outline">
+                    <mat-label>Password</mat-label>
+                    @if (layout.mode() == 'desktop') {
+                    <mat-icon class="hover-question" [matTooltip]="requirement_login.password" matPrefix>
+                        question_mark
+                    </mat-icon>
+                    }
+                    <input type="password" placeholder="S0meth!ng_l!k3_th1s" matInput [formControl]="password"
+                        (keyup)="errPasswordMsg()" required>
+                    @if (password.invalid) {
+                    <mat-error>{{errPasswordMsg()}}</mat-error>
+                    }
+                </mat-form-field>
+
+                <hr>
+
+                <button [disabled]="email.invalid || password.invalid" style="width: 100%;" (click)="login()"
+                    mat-flat-button color="primary">Login</button>
+            </div>
+        </div>
+    </div>
+</div>

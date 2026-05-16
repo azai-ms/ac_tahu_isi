@@ -1,0 +1,11 @@
+@if(layout.overlay()){
+<div id="loading-overlay" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="logo-container">
+        <img src="logo.webp" id="loading-logo" alt="">
+        <br>
+        <h1 id="loading-overlay-message">{{layout.overlay_message}}</h1>
+    </div>
+</div>
+}
+
+<router-outlet></router-outlet>
